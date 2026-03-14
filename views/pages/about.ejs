@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span class="separator">/</span> <span>About</span></div>
+    <h1>About <span class="text-gradient">DataVault</span></h1>
+    <p>Empowering businesses with the world's most comprehensive data marketplace.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="about-mission">
+      <div class="about-mission-text">
+        <p class="section-subtitle reveal">Our Mission</p>
+        <h2 class="reveal delay-1">Making Data <span class="text-gradient">Accessible</span> to Everyone</h2>
+        <p class="reveal delay-2">DataVault was founded in 2022 with a simple mission: democratize access to high-quality data. We believe every business, researcher, and innovator deserves access to the data they need to make breakthrough discoveries.</p>
+        <p class="reveal delay-3">Today, we serve over 10,000 customers across 120+ countries, providing 500+ curated datasets spanning industries from healthcare to finance, technology to climate science.</p>
+        <div style="display: flex; gap: var(--space-md); margin-top: var(--space-xl);" class="reveal delay-4">
+          <a href="/datasets" class="btn btn-primary"><i class="fas fa-rocket"></i> Explore Datasets</a>
+          <a href="/contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Get in Touch</a>
+        </div>
+      </div>
+      <div class="about-visual reveal-right">
+        <div class="visual-box">
+          <i class="fas fa-globe" style="position:relative;z-index:1;color:rgba(255,255,255,0.8);"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-count="500" data-suffix="+">0</div>
+        <div class="stat-label">Datasets</div>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <div class="stat-number" data-count="10000" data-suffix="+">0</div>
+        <div class="stat-label">Customers</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-number" data-count="120" data-suffix="+">0</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-number" data-count="99" data-suffix=".9%">0</div>
+        <div class="stat-label">Uptime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-subtitle reveal">Our Team</p>
+      <h2 class="section-title reveal delay-1">Meet the <span class="text-gradient">Experts</span></h2>
+      <p class="section-desc reveal delay-2">Our team combines decades of experience in data engineering, AI, and enterprise solutions.</p>
+    </div>
+    <div class="team-grid">
+      <% const teamColors = ['var(--gradient-primary)', 'var(--gradient-secondary)', 'var(--gradient-accent)', 'var(--gradient-success)']; %>
+      <% team.forEach((t, i) => { %>
+      <div class="glass-card team-card reveal delay-<%= (i % 4) + 1 %>">
+        <div class="team-avatar" style="background: <%= teamColors[i] %>;"><%= t.avatar %></div>
+        <h4><%= t.name %></h4>
+        <p class="team-role"><%= t.role %></p>
+        <p class="team-bio"><%= t.bio %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-box reveal-scale">
+      <h2>Join Our Growing Team</h2>
+      <p>We're always looking for talented people who are passionate about data.</p>
+      <a href="/contact" class="btn btn-secondary btn-lg"><i class="fas fa-paper-plane"></i> View Open Positions</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

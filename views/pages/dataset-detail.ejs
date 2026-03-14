@@ -1,0 +1,108 @@
+<%- include('../partials/header') %>
+
+<section class="detail-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span class="separator">/</span> <a href="/datasets">Datasets</a> <span class="separator">/</span> <span><%= dataset.name %></span></div>
+    <div class="detail-content">
+      <div class="detail-main">
+        <h1 class="reveal"><%= dataset.name %></h1>
+        <div class="detail-tags reveal delay-1">
+          <% dataset.tags.forEach(tag => { %>
+          <span class="detail-tag"><%= tag %></span>
+          <% }) %>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: var(--space-xl);" class="reveal delay-2"><%= dataset.description %></p>
+        <div class="detail-stats reveal delay-3">
+          <div class="glass-card detail-stat-card">
+            <div class="stat-val"><%= dataset.records %></div>
+            <div class="stat-lbl">Records</div>
+          </div>
+          <div class="glass-card detail-stat-card">
+            <div class="stat-val"><%= dataset.size %></div>
+            <div class="stat-lbl">File Size</div>
+          </div>
+          <div class="glass-card detail-stat-card">
+            <div class="stat-val"><%= dataset.rating %></div>
+            <div class="stat-lbl">Rating</div>
+          </div>
+          <div class="glass-card detail-stat-card">
+            <div class="stat-val"><%= dataset.reviews %></div>
+            <div class="stat-lbl">Reviews</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="glass-card price-card reveal-right">
+          <div style="margin-bottom: var(--space-lg);">
+            <span class="price-current">$<%= dataset.price %></span>
+            <span class="price-original">$<%= dataset.originalPrice %></span>
+            <span class="price-discount"><%= Math.round((1 - dataset.price/dataset.originalPrice) * 100) %>% OFF</span>
+          </div>
+          <button class="btn btn-primary btn-lg" style="width: 100%;" onclick="addToCart(<%= dataset.id %>)">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> Instant Download</li>
+            <li><i class="fas fa-check"></i> <%= dataset.format %></li>
+            <li><i class="fas fa-check"></i> Updated: <%= dataset.updated %></li>
+            <li><i class="fas fa-check"></i> Commercial License</li>
+            <li><i class="fas fa-check"></i> API Access Included</li>
+            <li><i class="fas fa-check"></i> 30-day Money Back</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="reveal">Sample Data Preview</h2>
+    <div class="sample-table-wrap reveal delay-1">
+      <table class="sample-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Category</th><th>Value</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>001</td><td>Sample Record Alpha</td><td><%= dataset.category %></td><td>$1,234</td><td>2026-03-01</td><td style="color: var(--accent-green);">Active</td></tr>
+          <tr><td>002</td><td>Sample Record Beta</td><td><%= dataset.category %></td><td>$2,567</td><td>2026-03-02</td><td style="color: var(--accent-green);">Active</td></tr>
+          <tr><td>003</td><td>Sample Record Gamma</td><td><%= dataset.category %></td><td>$891</td><td>2026-03-03</td><td style="color: var(--accent-orange);">Pending</td></tr>
+          <tr><td>004</td><td>Sample Record Delta</td><td><%= dataset.category %></td><td>$3,456</td><td>2026-03-04</td><td style="color: var(--accent-green);">Active</td></tr>
+          <tr><td>005</td><td>Sample Record Epsilon</td><td><%= dataset.category %></td><td>$789</td><td>2026-03-05</td><td style="color: var(--accent-green);">Active</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: var(--space-md);">* Showing 5 of <%= dataset.records %> records. Purchase to access full dataset.</p>
+  </div>
+</section>
+
+<% if (related.length > 0) { %>
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <h2 class="text-center reveal">Related Datasets</h2>
+    <div class="grid grid-3" style="margin-top: var(--space-2xl);">
+      <% related.forEach((d, i) => { %>
+      <div class="dataset-card reveal delay-<%= i + 1 %>">
+        <div class="dataset-card-image">
+          <div class="card-gradient <%= d.image %>">
+            <i class="fas fa-database"></i>
+          </div>
+        </div>
+        <div class="dataset-card-body">
+          <h4 class="dataset-card-title"><a href="/dataset/<%= d.id %>"><%= d.name %></a></h4>
+          <p class="dataset-card-desc"><%= d.shortDesc %></p>
+          <div class="dataset-card-footer">
+            <div class="dataset-price">
+              <span class="current">$<%= d.price %></span>
+            </div>
+            <div class="dataset-rating"><i class="fas fa-star"></i> <%= d.rating %></div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/footer') %>

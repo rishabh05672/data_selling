@@ -1,0 +1,92 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span class="separator">/</span> <span>Datasets</span></div>
+    <h1>Browse <span class="text-gradient">Datasets</span></h1>
+    <p>Discover premium datasets for AI, analytics, research, and business intelligence.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="filters-bar reveal">
+      <div class="filter-tabs">
+        <a href="/datasets" class="filter-tab <%= currentCategory === 'all' ? 'active' : '' %>">All</a>
+        <% categories.forEach(cat => { %>
+        <a href="/datasets?category=<%= cat %>" class="filter-tab <%= currentCategory === cat ? 'active' : '' %>"><%= cat.charAt(0).toUpperCase() + cat.slice(1) %></a>
+        <% }) %>
+      </div>
+      <div style="display: flex; gap: var(--space-md); align-items: center;">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search datasets..." id="searchInput" value="<%= searchQuery %>">
+        </div>
+        <select class="sort-select" id="sortSelect">
+          <option value="popular" <%= currentSort === 'popular' ? 'selected' : '' %>>Most Popular</option>
+          <option value="rating" <%= currentSort === 'rating' ? 'selected' : '' %>>Highest Rated</option>
+          <option value="price-low" <%= currentSort === 'price-low' ? 'selected' : '' %>>Price: Low to High</option>
+          <option value="price-high" <%= currentSort === 'price-high' ? 'selected' : '' %>>Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <% if (datasets.length === 0) { %>
+    <div class="text-center" style="padding: var(--space-4xl) 0;">
+      <i class="fas fa-search" style="font-size: 3rem; color: var(--text-muted); margin-bottom: var(--space-xl); display: block;"></i>
+      <h3>No datasets found</h3>
+      <p style="color: var(--text-secondary); margin-top: var(--space-md);">Try adjusting your search or filter criteria.</p>
+      <a href="/datasets" class="btn btn-primary" style="margin-top: var(--space-xl);">Clear Filters</a>
+    </div>
+    <% } else { %>
+    <div class="grid grid-3">
+      <% datasets.forEach((d, i) => { %>
+      <div class="dataset-card reveal delay-<%= (i % 3) + 1 %>">
+        <div class="dataset-card-image">
+          <div class="card-gradient <%= d.image %>">
+            <i class="fas fa-<%= d.image === 'ecommerce' ? 'shopping-cart' : d.image === 'social' ? 'hashtag' : d.image === 'finance' ? 'chart-line' : d.image === 'healthcare' ? 'heartbeat' : d.image === 'weather' ? 'cloud-sun' : d.image === 'realestate' ? 'building' : d.image === 'iot' ? 'microchip' : d.image === 'consumer' ? 'bullhorn' : d.image === 'satellite' ? 'satellite' : 'database' %>"></i>
+          </div>
+          <% if(d.popular) { %><span class="dataset-card-badge">🔥 Popular</span><% } %>
+          <% if(d.featured) { %><span class="dataset-card-badge" style="left:auto;right:var(--space-md);background:rgba(102,126,234,0.5);">⭐ Featured</span><% } %>
+        </div>
+        <div class="dataset-card-body">
+          <h4 class="dataset-card-title"><a href="/dataset/<%= d.id %>"><%= d.name %></a></h4>
+          <p class="dataset-card-desc"><%= d.shortDesc %></p>
+          <div class="dataset-card-meta">
+            <span><i class="fas fa-table"></i> <%= d.records %></span>
+            <span><i class="fas fa-file-alt"></i> <%= d.format.split(',')[0] %></span>
+            <span><i class="fas fa-hdd"></i> <%= d.size %></span>
+          </div>
+          <div class="dataset-card-footer">
+            <div class="dataset-price">
+              <span class="current">$<%= d.price %></span>
+              <span class="original">$<%= d.originalPrice %></span>
+            </div>
+            <div class="dataset-rating">
+              <i class="fas fa-star"></i> <%= d.rating %> <span class="count">(<%= d.reviews %>)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<script>
+document.getElementById('searchInput').addEventListener('keyup', function(e) {
+  if (e.key === 'Enter') {
+    const params = new URLSearchParams(window.location.search);
+    params.set('search', this.value);
+    window.location.href = '/datasets?' + params.toString();
+  }
+});
+document.getElementById('sortSelect').addEventListener('change', function() {
+  const params = new URLSearchParams(window.location.search);
+  params.set('sort', this.value);
+  window.location.href = '/datasets?' + params.toString();
+});
+</script>
+
+<%- include('../partials/footer') %>

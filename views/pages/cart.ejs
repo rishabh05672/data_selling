@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span class="separator">/</span> <span>Cart</span></div>
+    <h1>Shopping <span class="text-gradient">Cart</span></h1>
+    <p>Review your selected datasets before checkout.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div id="cartEmpty" class="cart-empty glass-card" style="display: none;">
+      <i class="fas fa-shopping-cart"></i>
+      <h3>Your cart is empty</h3>
+      <p>Browse our datasets and add them to your cart.</p>
+      <a href="/datasets" class="btn btn-primary btn-lg"><i class="fas fa-compass"></i> Browse Datasets</a>
+    </div>
+
+    <div id="cartContent" class="cart-container">
+      <div class="glass-card">
+        <div id="cartItems">
+          <div class="text-center" style="padding: var(--space-2xl);"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--accent-blue);"></i><p style="margin-top: var(--space-md); color: var(--text-secondary);">Loading cart...</p></div>
+        </div>
+      </div>
+      <div class="glass-card cart-summary" id="cartSummary"></div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
